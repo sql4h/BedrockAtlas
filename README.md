@@ -2,7 +2,9 @@
 
 Finds offsets in Minecraft Bedrock for Windows and checks them before it gives them to you.
 
-Give it a `Minecraft.Windows.exe`. About a minute later you have a C++ header, a JSON file and a readable report.
+**Just want the offsets?** Download [`offsets.hpp`](results/1.26.7101.0/offsets.hpp) for 1.26.7101.0 (26.71) and include it in your project. There is also a [report](results/1.26.7101.0/REPORT.md) with the proof for each field, and everything as [JSON](results/1.26.7101.0/atlas.json).
+
+For any other version, give the tool a `Minecraft.Windows.exe`. About a minute later you have the same three files. Offsets change with every game update, so use the ones for your exact version.
 
 ```
 pip install -r requirements.txt
@@ -24,6 +26,15 @@ atlas::packet::TextPacket                     // 9
 ```
 
 Only verified results go in the header. Addresses are relative to the module base.
+
+```cpp
+auto base   = (uintptr_t)GetModuleHandleA(nullptr);
+auto level  = *(uintptr_t*)(base + atlas::global::Level);
+auto sender = *(uintptr_t*)(level + atlas::field::Level_packetSender);
+auto setBlock = base + atlas::fn::BlockSource_setBlock;
+```
+
+A plain `scan` finds components, packets, systems, world settings and the functions the game still names. The results for 26.71 also used `--from` with 1.21.120, `live` and `record`, which is where the globals, most fields and the rest of the functions come from.
 
 ## What it finds
 

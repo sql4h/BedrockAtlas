@@ -102,7 +102,7 @@ class WorldInfo(unittest.TestCase):
 
     def test_a_setting_without_a_name_does_not_hide_the_rest(self):
         g, head = self.settings()
-        g.put(0x100200 + 0x18, "<4Q", 0x7FF72706E5DF, 17, 2, 2499670966880)  # what the game leaves there
+        g.put(0x100200 + 0x18, "<4Q", 0x7FF712345678, 17, 2, 2499670966880)  # what the game leaves there
         self.assertEqual(struct.unpack_from("<q", properties(g, head, 2)["seed"])[0], -5)
 
     def test_names_have_to_match_their_hash(self):
