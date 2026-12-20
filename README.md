@@ -153,3 +153,7 @@ python -m unittest discover tests
 ```
 
 Not affiliated with Mojang or Microsoft. No game files are included, so bring your own copy.
+
+## License
+
+[MIT](LICENSE)
