@@ -1,0 +1,6 @@
+# Game files belong to Mojang. Never commit them.
+*.exe
+*.pdb
+versions/
+out/
+__pycache__/
